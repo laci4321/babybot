@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8f4" />
+    <title>A nagy babatitok – Amőba</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap");
+      :root {
+        --ink: #28334a;
+        --muted: #7a8495;
+        --pink: #f5a8b8;
+        --blue: #93cbe1;
+        --cream: #fffaf6;
+        --line: #eae5e3;
+        --purple: #a98bc8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fffaf6;
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, sans-serif;
+        min-height: 100vh;
+      }
+      button {
+        font: inherit;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 8% 15%, #f8e6e9 0, transparent 23%),
+          radial-gradient(circle at 92% 70%, #e0f2f5 0, transparent 24%);
+        z-index: -1;
+      }
+      .page {
+        max-width: 1220px;
+        margin: auto;
+        padding: 28px 32px 32px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .brand {
+        font-family: Nunito, sans-serif;
+        font-weight: 900;
+        font-size: 17px;
+        letter-spacing: -0.03em;
+      }
+      .brand span {
+        color: #e895a9;
+      }
+      .badge {
+        background: white;
+        border: 1px solid #f1e7e5;
+        border-radius: 99px;
+        padding: 9px 15px;
+        color: #8c8790;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .hero {
+        text-align: center;
+        margin: 32px auto 29px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        font-weight: 800;
+        color: #d98da4;
+        text-transform: uppercase;
+      }
+      .hero h1 {
+        font:
+          900 clamp(32px, 5vw, 52px)/1.1 Nunito,
+          sans-serif;
+        letter-spacing: -0.045em;
+        margin: 10px 0;
+      }
+      .hero h1 span {
+        color: #e99bb0;
+      }
+      .hero p {
+        margin: 0;
+        color: #89909c;
+        font-size: 15px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 22px;
+        align-items: stretch;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #f1e9e7;
+        border-radius: 24px;
+        box-shadow: 0 12px 40px #d8c6c11f;
+      }
+      .opponent {
+        padding: 27px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .card-label {
+        align-self: flex-start;
+        text-transform: uppercase;
+        color: #b4aab0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+      }
+      .robot-wrap {
+        position: relative;
+        width: 194px;
+        height: 176px;
+        margin: 9px auto 0;
+      }
+      .robot-wrap svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 10px 12px #a8c1d02e);
+      }
+      .robot-worried-face {
+        display: none;
+      }
+      .robot-worried .robot-happy-mouth {
+        display: none;
+      }
+      .robot-worried .robot-worried-face {
+        display: inline;
+      }
+      .robot-name {
+        font:
+          900 22px Nunito,
+          sans-serif;
+        margin: 0;
+      }
+      .robot-sub {
+        color: #a7a5ae;
+        font-size: 12px;
+        margin: 3px 0 0;
+      }
+      .speech {
+        position: relative;
+        background: #fff5f5;
+        border: 1px solid #f8e2e5;
+        border-radius: 18px;
+        padding: 17px 18px;
+        margin: 23px 0 0;
+        min-height: 83px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font:
+          700 15px/1.5 Nunito,
+          sans-serif;
+      }
+      .speech:before {
+        content: "";
+        position: absolute;
+        top: -9px;
+        left: calc(50% - 9px);
+        width: 15px;
+        height: 15px;
+        transform: rotate(45deg);
+        background: #fff5f5;
+        border-left: 1px solid #f8e2e5;
+        border-top: 1px solid #f8e2e5;
+      }
+      .tiny {
+        margin: auto 0 0;
+        padding-top: 20px;
+        color: #b8adb2;
+        font-size: 11px;
+      }
+      .game {
+        padding: 26px 30px 24px;
+      }
+      .game-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .game-head h2 {
+        font:
+          900 20px Nunito,
+          sans-serif;
+        margin: 0;
+      }
+      .turn {
+        background: #edf8fb;
+        color: #74adbf;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 8px 12px;
+        white-space: nowrap;
+      }
+      .board-wrap {
+        max-width: 365px;
+        margin: 18px auto 10px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        aspect-ratio: 1;
+        gap: 5px;
+      }
+      .cell {
+        border: 0;
+        border-radius: 12px;
+        background: #fff4f3;
+        color: var(--pink);
+        font:
+          900 clamp(24px, 4vw, 42px)/1 Nunito,
+          sans-serif;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.15s;
+      }
+      .cell:not(:disabled):hover {
+        background: #ffe5e8;
+        transform: scale(1.04);
+      }
+      .cell:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #a48ac0;
+        outline-offset: 3px;
+      }
+      .cell.outer {
+        background: #faf9f8;
+        color: #8bc4da;
+        cursor: default;
+        border: 1px dashed #eee8e6;
+      }
+      .cell.o {
+        color: #80bed4;
+      }
+      .cell.win {
+        background: #e4f5f8;
+        color: #61a9c1;
+      }
+      .cell.cheat {
+        background: #e4f5f8;
+        border: 2px solid #8bcadd;
+        animation: pop 0.4s ease;
+      }
+      .cell:disabled {
+        opacity: 1;
+      }
+      .legend {
+        text-align: center;
+        color: #aaa5ad;
+        font-size: 11px;
+        margin: 10px 0 16px;
+      }
+      .actions {
+        display: flex;
+        justify-content: center;
+      }
+      .restart {
+        border: 0;
+        border-radius: 12px;
+        background: #29364d;
+        color: white;
+        padding: 13px 25px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.15s;
+      }
+      .restart:hover {
+        background: #455574;
+        transform: translateY(-2px);
+      }
+      .footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        color: #b5aeb1;
+        font-size: 12px;
+        margin-top: 25px;
+      }
+      .heart {
+        color: #eda8b8;
+      }
+      .counter {
+        color: #bf93a1;
+        font-weight: 700;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @keyframes pop {
+        50% {
+          transform: scale(1.2);
+        }
+      }
+      @media (max-width: 700px) {
+        .page {
+          padding: 20px 17px;
+        }
+        .hero {
+          margin: 30px auto 23px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .opponent {
+          padding: 20px 23px;
+        }
+        .robot-wrap {
+          width: 150px;
+          height: 135px;
+          margin: 0;
+        }
+        .speech {
+          margin-top: 16px;
+          min-height: 65px;
+        }
+        .tiny {
+          padding-top: 13px;
+        }
+        .game {
+          padding: 22px 19px;
+        }
+        .board-wrap {
+          max-width: 340px;
+        }
+        .badge {
+          font-size: 10px;
+        }
+        .footer {
+          flex-wrap: wrap;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* A választott tipp a hangsúlyos és kiegészítő színeket is megfordítja. */
+      :root {
+        --accent: #e895a9;
+        --soft: #fff4f3;
+        --soft-hover: #ffe5e8;
+        --accent-bg: #fff5f5;
+        --accent-border: #f8e2e5;
+        --secondary: #80bed4;
+        --glow-one: #f8e6e9;
+        --glow-two: #e0f2f5;
+      }
+      body[data-guess="boy"] {
+        --accent: #75b5d1;
+        --soft: #edf8fb;
+        --soft-hover: #d9f1f8;
+        --accent-bg: #f0f9fc;
+        --accent-border: #d9edf4;
+        --secondary: #e895a9;
+        --glow-one: #dceff6;
+        --glow-two: #f8e6e9;
+      }
+      body:before {
+        background:
+          radial-gradient(circle at 8% 15%, var(--glow-one) 0, transparent 28%),
+          radial-gradient(circle at 92% 70%, var(--glow-two) 0, transparent 22%);
+      }
+      .brand span,
+      .hero h1 span,
+      .eyebrow,
+      .heart,
+      .counter {
+        color: var(--accent);
+      }
+      .speech,
+      .speech:before {
+        background: var(--accent-bg);
+        border-color: var(--accent-border);
+      }
+      .turn {
+        background: var(--soft);
+        color: var(--accent);
+      }
+      .guess {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 19px auto 0;
+        color: #8e929e;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .guess button {
+        border: 1px solid #eee5e5;
+        background: white;
+        border-radius: 99px;
+        color: #8e929e;
+        padding: 8px 15px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .guess button[aria-pressed="true"] {
+        background: var(--accent-bg);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .board-wrap {
+        max-width: none;
+        margin: 18px auto 10px;
+        display: flex;
+        justify-content: center;
+      }
+      .board {
+        --size: min(64px, calc((100vw - 83px) / 5));
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, var(--size));
+        grid-auto-rows: var(--size);
+        gap: 5px;
+        aspect-ratio: auto;
+      }
+      .board.expanded {
+        grid-template-columns: repeat(5, var(--size));
+      }
+      .winning-line {
+        position: absolute;
+        z-index: 2;
+        left: calc(var(--size) / 2 + var(--start-col) * (var(--size) + 5px));
+        top: calc(var(--size) / 2 + var(--start-row) * (var(--size) + 5px));
+        width: calc(var(--line-length) * (var(--size) + 5px));
+        height: 5px;
+        border-radius: 999px;
+        background: #42586c;
+        box-shadow: 0 1px 3px #ffffffa6;
+        pointer-events: none;
+        transform-origin: left center;
+        transform: translateY(-50%) rotate(var(--line-angle));
+      }
+      .cell {
+        min-width: 0;
+        min-height: 0;
+        width: var(--size);
+        height: var(--size);
+        padding: 0;
+        background: var(--soft);
+        color: var(--accent);
+      }
+      .cell:not(:disabled):hover {
+        background: var(--soft-hover);
+      }
+      .cell.o {
+        color: var(--secondary);
+      }
+      .legend .x-mark {
+        color: var(--accent);
+      }
+      .legend .o-mark {
+        color: var(--secondary);
+      }
+      body:not([data-guess]) {
+        background: #f8f8f8;
+      }
+      body:not([data-guess])::before,
+      body:not([data-guess]) .top,
+      body:not([data-guess]) .hero > .eyebrow,
+      body:not([data-guess]) .hero > h1,
+      body:not([data-guess]) .hero > p,
+      body:not([data-guess]) .layout,
+      body:not([data-guess]) .footer {
+        filter: grayscale(1);
+      }
+      body:not([data-guess]) .guess button[data-guess="girl"] {
+        background: #fff0f3;
+        border-color: #e9a1b3;
+        color: #a74d69;
+      }
+      body:not([data-guess]) .guess button[data-guess="boy"] {
+        background: #edf8fc;
+        border-color: #8bc6dc;
+        color: #397f9c;
+      }
+      .reset-bot {
+        border: 0;
+        background: transparent;
+        color: #9b9299;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        font-size: 12px;
+        padding: 6px;
+      }
+      .restart:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .hint {
+        margin: 0 0 16px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: var(--accent-bg);
+        color: var(--ink);
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <div class="brand">✳ A nagy <span>babatitok</span></div>
+        <div class="badge">EGY KIS JÁTÉK, NAGY TITOK</div>
+      </header>
+      <section class="hero">
+        <div class="eyebrow">Pocaklakó-projekt · Szigorúan titkos</div>
+        <h1>Fiú vagy lány<span>?</span></h1>
+        <p>Nyerd meg a játékot, és eláruljuk a baba nemét. Vagy mégsem?</p>
+        <p>Laci és Merci 😘</p>
+        <div class="guess" aria-label="Tipped a baba nemére">
+          <span>Először tippelj: fiú vagy lány?</span
+          ><button type="button" data-guess="girl" aria-pressed="false">
+            🎀 Lány</button
+          ><button type="button" data-guess="boy" aria-pressed="false">
+            🧸 Fiú
+          </button>
+        </div>
+      </section>
+      <div class="layout">
+        <section class="card opponent" aria-label="Az ellenfeled">
+          <div class="card-label">A te ellenfeled</div>
+          <div class="robot-wrap" aria-hidden="true">
+            <svg
+              viewBox="0 0 200 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M100 31V17"
+                stroke="#71899A"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <circle cx="100" cy="12" r="7" fill="#F3A8BA" />
+              <rect
+                x="21"
+                y="69"
+                width="19"
+                height="42"
+                rx="9"
+                fill="#A3D2E0"
+              />
+              <rect
+                x="160"
+                y="69"
+                width="19"
+                height="42"
+                rx="9"
+                fill="#A3D2E0"
+              />
+              <rect
+                x="34"
+                y="33"
+                width="132"
+                height="118"
+                rx="37"
+                fill="#C8E7EE"
+                stroke="#8CBAC9"
+                stroke-width="3"
+              />
+              <rect
+                x="47"
+                y="48"
+                width="106"
+                height="75"
+                rx="25"
+                fill="#354357"
+              />
+              <ellipse cx="76" cy="78" rx="9" ry="12" fill="#F9FAF8" />
+              <ellipse cx="124" cy="78" rx="9" ry="12" fill="#F9FAF8" />
+              <circle cx="78" cy="80" r="4" fill="#85D1E2" />
+              <circle cx="126" cy="80" r="4" fill="#85D1E2" />
+              <path
+                class="robot-happy-mouth"
+                d="M87 102Q100 112 113 102"
+                stroke="#F5AFBD"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <g class="robot-worried-face" stroke-linecap="round">
+                <path
+                  d="M87 109Q100 97 113 109"
+                  stroke="#F5AFBD"
+                  stroke-width="4"
+                />
+                <path
+                  d="M65 62L81 57M119 57L135 62"
+                  stroke="#F9FAF8"
+                  stroke-width="4"
+                />
+              </g>
+              <circle cx="60" cy="97" r="5" fill="#F1AAB9" opacity=".8" />
+              <circle cx="140" cy="97" r="5" fill="#F1AAB9" opacity=".8" />
+              <path
+                d="M72 152L67 164M128 152L133 164"
+                stroke="#8CBAC9"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M55 165H145"
+                stroke="#DDEFF0"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <h2 class="robot-name">BébiBot <span aria-hidden="true">✦</span></h2>
+          <p class="robot-sub">A titok őrzője és főállású kópé</p>
+          <div id="speech" class="speech" role="status" aria-live="polite">
+            Szia! Győzz le, és tiéd a titok. Már ha sikerül. 😏
+          </div>
+          <p class="tiny">
+            A robot véleménye nem feltétlenül tükrözi a baba álláspontját.
+          </p>
+        </section>
+        <section class="card game" aria-label="Amőba játék">
+          <div class="game-head">
+            <h2>Jöhet a játék!</h2>
+            <span class="turn" id="turn">TE JÖSSZ · X</span>
+          </div>
+          <div class="board-wrap">
+            <div
+              id="board"
+              class="board"
+              role="grid"
+              aria-label="Amőbatábla, a középső háromszor három mezőre léphetsz"
+            ></div>
+          </div>
+          <p class="legend">
+            Te: <strong class="x-mark">X</strong> &nbsp;·&nbsp; BébiBot:
+            <strong class="o-mark">O</strong> &nbsp;·&nbsp; Válassz egy üres
+            mezőt
+          </p>
+          <p class="hint" id="hint" role="status" hidden>
+            Lehet gyorsabb lenne, ha inkább megkérdeznéd a leendő szülőket 🤪
+          </p>
+          <div class="actions">
+            <button class="restart" id="restart" type="button">
+              ↻ &nbsp; Új játék
+            </button>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">
+        <span>Készült egy csipet szeretettel</span><span class="heart">♥</span
+        ><span>és egy nagy titokkal</span><span>·</span
+        ><span class="counter" id="losses"></span><span>·</span
+        ><span class="counter" id="draws"></span
+        ><button
+          type="button"
+          class="reset-bot"
+          id="reset-bot"
+          aria-label="BébiBot újraindítása: tipp és eredmények törlése"
+        >
+          BébiBot újraindítása
+        </button>
+      </footer>
+    </main>
+    <script>
+      (() => {
+        "use strict";
+        const lines = [
+          [0, 1, 2],
+          [3, 4, 5],
+          [6, 7, 8],
+          [0, 3, 6],
+          [1, 4, 7],
+          [2, 5, 8],
+          [0, 4, 8],
+          [2, 4, 6],
+        ];
+        const boardEl = document.getElementById("board"),
+          speech = document.getElementById("speech"),
+          turn = document.getElementById("turn"),
+          lossEl = document.getElementById("losses"),
+          drawEl = document.getElementById("draws"),
+          hint = document.getElementById("hint"),
+          restartButton = document.getElementById("restart");
+        const key = "bebabot-veresegek",
+          drawKey = "bebabot-dontetlenek",
+          guessKey = "bebabot-tipp";
+        let board,
+          finished,
+          busy,
+          timer,
+          losses = 0,
+          draws = 0,
+          guess = "",
+          aiMoves = 0;
+        function readCount(storageKey) {
+          const n = Number(localStorage.getItem(storageKey));
+          return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+        }
+        try {
+          losses = readCount(key);
+          draws = readCount(drawKey);
+          const saved = localStorage.getItem(guessKey);
+          if (saved === "girl" || saved === "boy") guess = saved;
+        } catch (_) {}
+        const pick = (a) => a[Math.floor(Math.random() * a.length)];
+        function say(text) {
+          speech.textContent = text;
+        }
+        function updateScores() {
+          lossEl.textContent = `Vereségeid: ${losses}`;
+          drawEl.textContent = `Döntetlenek: ${draws}`;
+          hint.hidden = draws < 5 && losses < 3;
+        }
+        function updateGuess() {
+          if (guess) document.body.dataset.guess = guess;
+          else delete document.body.dataset.guess;
+          document
+            .querySelectorAll(".guess button")
+            .forEach((b) =>
+              b.setAttribute("aria-pressed", String(b.dataset.guess === guess)),
+            );
+          restartButton.disabled = !guess;
+        }
+        function winner(b, p) {
+          return lines.find((line) => line.every((i) => b[i] === p));
+        }
+        function threats(b, p) {
+          return b.flatMap((v, i) => {
+            if (v) return [];
+            const c = b.slice();
+            c[i] = p;
+            return winner(c, p) ? [i] : [];
+          });
+        }
+        function outerWin(b) {
+          // Egy külső mező és két egymás melletti belső O alkot egy egyenes hármast.
+          const candidates = [];
+          for (let r = 0; r < 5; r++)
+            for (let c = 0; c < 5; c++) {
+              if (r >= 1 && r <= 3 && c >= 1 && c <= 3) continue;
+              for (const [dr, dc] of [
+                [0, 1],
+                [1, 0],
+                [1, 1],
+                [1, -1],
+              ])
+                for (let offset = 0; offset < 3; offset++) {
+                  const cells = [0, 1, 2].map((k) => [
+                    r + (k - offset) * dr,
+                    c + (k - offset) * dc,
+                  ]);
+                  if (
+                    cells.every(
+                      ([y, x]) => y >= 0 && y < 5 && x >= 0 && x < 5,
+                    ) &&
+                    cells.filter(
+                      ([y, x]) =>
+                        y >= 1 &&
+                        y <= 3 &&
+                        x >= 1 &&
+                        x <= 3 &&
+                        b[(y - 1) * 3 + x - 1] === "O",
+                    ).length === 2
+                  )
+                    candidates.push({ r, c, cells });
+                }
+            }
+          return candidates[0] || null;
+        }
+        // A keresés a csalás lehetőségét is figyelembe veszi: csak olyan lépést
+        // választunk, amelyre minden játékosválasznak van biztonságos folytatása.
+        const safeCache = new Map();
+        function safeAfterX(b) {
+          const key = b.map((v) => v || "-").join("");
+          if (safeCache.has(key)) return safeCache.get(key);
+          const empty = b
+            .map((v, i) => (v ? null : i))
+            .filter((i) => i !== null);
+          const safe = empty.every((i) => {
+            const c = b.slice();
+            c[i] = "X";
+            if (winner(c, "X")) return false;
+            if (c.every(Boolean)) return true;
+            return safeOnO(c);
+          });
+          safeCache.set(key, safe);
+          return safe;
+        }
+        function safeOnO(b) {
+          if (threats(b, "O").length) return true;
+          const danger = threats(b, "X");
+          if (danger.length >= 2 && outerWin(b)) return true;
+          return b.some((v, i) => {
+            if (v) return false;
+            const c = b.slice();
+            c[i] = "O";
+            return safeAfterX(c);
+          });
+        }
+        // Becsült esély egy későbbi csalásra, ha a játékos véletlenszerűen
+        // választ a szabad mezők közül. Ez nem enged meg vesztes folytatást.
+        const cheatChanceCache = new Map();
+        function cheatChanceAfterO(b) {
+          const key = b.map((v) => v || "-").join("");
+          if (cheatChanceCache.has(key)) return cheatChanceCache.get(key);
+          const empty = b
+            .map((v, i) => (v ? null : i))
+            .filter((i) => i !== null);
+          if (!empty.length || winner(b, "O")) return 0;
+          let total = 0;
+          for (const i of empty) {
+            const next = b.slice();
+            next[i] = "X";
+            if (winner(next, "X")) continue;
+            if (threats(next, "X").length >= 2 && outerWin(next)) {
+              total++;
+              continue;
+            }
+            const chances = next.flatMap((v, j) => {
+              if (v) return [];
+              const candidate = next.slice();
+              candidate[j] = "O";
+              if (winner(candidate, "O") || !safeAfterX(candidate)) return [];
+              return [cheatChanceAfterO(candidate)];
+            });
+            if (chances.length) total += Math.max(...chances);
+          }
+          const chance = total / empty.length;
+          cheatChanceCache.set(key, chance);
+          return chance;
+        }
+        function chooseMove() {
+          const empty = board
+            .map((v, i) => (v ? null : i))
+            .filter((i) => i !== null);
+          const danger = threats(board, "X");
+          if (danger.length >= 2) {
+            const cheat = outerWin(board);
+            if (cheat) return { cheat };
+          }
+          const own = threats(board, "O");
+          const safe = empty.filter((i) => {
+            const c = board.slice();
+            c[i] = "O";
+            return !winner(c, "O") && safeAfterX(c);
+          });
+          const scored = safe.map((move) => {
+            const next = board.slice();
+            next[move] = "O";
+            return { move, chance: cheatChanceAfterO(next) };
+          });
+          const best = Math.max(0, ...scored.map((item) => item.chance));
+          if (!best && own.length) return { move: pick(own) };
+          aiMoves++;
+          return {
+            move: pick(
+              aiMoves % 5 === 0
+                ? safe
+                : scored
+                    .filter((item) => item.chance === best)
+                    .map((item) => item.move),
+            ),
+          };
+        }
+        function draw(extra) {
+          boardEl.replaceChildren();
+          boardEl.classList.toggle("expanded", !!extra);
+          const regularWin = finished && !extra ? winner(board, "O") : null;
+          const winningCells = extra
+            ? extra.cells
+            : regularWin?.map((i) => [Math.floor(i / 3), i % 3]);
+          for (let r = 0; r < 5; r++)
+            for (let c = 0; c < 5; c++) {
+              if (!extra && (r === 0 || r === 4 || c === 0 || c === 4))
+                continue;
+              const inner = r >= 1 && r <= 3 && c >= 1 && c <= 3,
+                i = (r - 1) * 3 + c - 1,
+                btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "cell" + (inner ? "" : " outer");
+              btn.setAttribute("role", "gridcell");
+              const value = inner
+                ? board[i]
+                : extra && extra.r === r && extra.c === c
+                  ? "O"
+                  : "";
+              btn.textContent = value || "";
+              if (value === "O") btn.classList.add("o");
+              if (
+                winningCells?.some(
+                  ([y, x]) =>
+                    y === r - (extra ? 0 : 1) && x === c - (extra ? 0 : 1),
+                )
+              )
+                btn.classList.add("win");
+              if (!inner && value) btn.classList.add("cheat");
+              btn.disabled = !guess || !inner || !!value || finished || busy;
+              btn.setAttribute(
+                "aria-label",
+                inner
+                  ? `${r}. sor, ${c}. oszlop: ${value || "üres"}`
+                  : `Külső mező${value ? ", O" : ""}`,
+              );
+              if (inner) btn.addEventListener("click", () => play(i));
+              boardEl.appendChild(btn);
+            }
+          if (winningCells) {
+            const [start, , end] = winningCells;
+            const rowDiff = end[0] - start[0];
+            const colDiff = end[1] - start[1];
+            const line = document.createElement("div");
+            line.className = "winning-line";
+            line.setAttribute("aria-hidden", "true");
+            line.style.setProperty("--start-row", start[0]);
+            line.style.setProperty("--start-col", start[1]);
+            line.style.setProperty(
+              "--line-length",
+              Math.hypot(rowDiff, colDiff),
+            );
+            line.style.setProperty(
+              "--line-angle",
+              `${Math.atan2(rowDiff, colDiff)}rad`,
+            );
+            boardEl.appendChild(line);
+          }
+        }
+        function end(kind, extra) {
+          finished = true;
+          busy = false;
+          turn.textContent = kind === "draw" ? "DÖNTETLEN" : "VÉGE A JÁTÉKNAK";
+          if (kind === "loss") {
+            losses++;
+            try {
+              localStorage.setItem(key, String(losses));
+            } catch (_) {}
+            updateScores();
+            say(
+              extra
+                ? pick([
+                    "Hoppá, megnőtt a tábla! A szabályokat nem olvastad elég apró betűsen. 😇",
+                    "A táblán kívül is van élet. És győzelem. Nekem. 😎",
+                    "Miért nézel így? Ide pont elfért egy kör. Nyertem! 😇",
+                    "Nem látok semmi szokatlant. Három kör egy sorban, te pedig vesztettél. Egyszerű! 🤖",
+                    "A tábla széle csak egy javaslat. A győzelmem viszont tény. 😈",
+                    "Jaj, ott nem volt mező? Most már van. Szívesen! 😇",
+                    "Már majdnem nyertél! Aztán eszembe jutott, hogy én is játszom. 😏",
+                    "Számold csak meg: egy, kettő, három. Ó, milyen kár, megint én nyertem! 🍼",
+                    "Ez nem csalás, hanem kreatív pályabővítés. A titok marad! 🤫",
+                  ])
+                : losses >= 5
+                  ? pick([
+                      "Ennyi vereség után már tiszteletbeli gyakornokom vagy. Még egy kör? 😘",
+                      "A kitartásod gyönyörű. A játékod… hát, fejlődik! Próbáld újra! 😏",
+                      "A baba hamarabb megtanul amőbázni, de azért próbálkozz csak! 🍼",
+                      "Ennyi próbálkozásért lassan törzsvendégkedvezmény jár. Győzelem sajnos nem! 😘",
+                      "A pelenkacsere talán jobban fog menni. Még egy menet? 🍼",
+                      "Ha a kitartásért járna a babatitok, már rég tudnád. De nem azért jár! 😈",
+                    ])
+                  : pick([
+                      "Szép próbálkozás! Jó, igazából csak próbálkozás. Újabb kör? 😏",
+                      "A titok biztonságban, az egód remélem szintén. Jöhet még egy? 😎",
+                      "Nyertem! Ne légy béna, kérj visszavágót! 🤖",
+                      "Ezt a kört a baba tiszteletére nyertem meg. Igazán megható. 🥹",
+                      "A titok nálam marad, de a vereség emlékét neked adom. 🎁",
+                      "Bátran próbáld újra! Egyszer csak… ugyanúgy veszítesz. 😏",
+                      "Gratulálok a részvételhez! A győzelmet majd én elintézem. ✨",
+                    ]),
+            );
+          } else {
+            draws++;
+            try {
+              localStorage.setItem(drawKey, String(draws));
+            } catch (_) {}
+            updateScores();
+            say(
+              pick([
+                "Döntetlen! Közel voltál… a titokhoz azért nem annyira. 😌",
+                "Döntetlen. Ez majdnem győzelem! Csak éppen nem az. 😏",
+              ]),
+            );
+          }
+          draw(extra);
+        }
+        function play(i) {
+          if (!guess || finished || busy || board[i]) return;
+          board[i] = "X";
+          say(
+            pick([
+              "Hmm, érdekes lépés. Biztos direkt volt? 🤔",
+              "Nahát, egy X! Erre aztán nem számítottam. 😏",
+              "Rendben, hadd gondolkodjak… úgy két másodpercig. 🤖",
+              "A baba már most izgatottabban játszana! 🍼",
+              "Hű, ezt a mezőt választottad? Micsoda fordulat! 😮",
+              "Látom, van stratégiád. Vagy csak remélem? 😇",
+              "Ezt most feljegyzem a baba első vicces emlékei közé. 📝",
+              "Jó helyre ment az X? Még nem késő megbánni. 😏",
+              "Óvatosan, a végén még azt hiszed, esélyed van! 🤭",
+            ]),
+          );
+          if (winner(board, "X")) {
+            end("draw");
+            return;
+          }
+          if (board.every(Boolean)) {
+            end("draw");
+            return;
+          }
+          busy = true;
+          turn.textContent = "BÉBIBOT GONDOLKODIK";
+          draw();
+          timer = setTimeout(() => {
+            const choice = chooseMove();
+            if (choice.cheat) {
+              end("loss", choice.cheat);
+              return;
+            }
+            board[choice.move] = "O";
+            if (winner(board, "O")) {
+              end("loss");
+              return;
+            }
+            if (board.every(Boolean)) {
+              end("draw");
+              return;
+            }
+            busy = false;
+            turn.textContent = "TE JÖSSZ · X";
+            say(
+              pick([
+                "Tessék, egy csodás kör. Tanulj a mestertől! ✨",
+                "Én léptem. Most jöhet a te kis terved. 😌",
+                "Kör ide, titok oda. Rajtad a sor! 🤫",
+                "Szerintem egész jól állok. Te hogy érzed? 😏",
+                "Ide teszem a körömet. Olyan jól mutat, nem? ✨",
+                "Ezt hívják taktikai zsenialitásnak. Szívesen! 🤖",
+                "Na, most mutasd meg, mit tudsz! Kíváncsi vagyok. 😈",
+                "A babatitok még mindig nálam van. Meglepő? 🤫",
+                "Egy apró lépés nekem, egy nagy bosszúság neked. 🚀",
+              ]),
+            );
+            draw();
+          }, 650);
+        }
+        function reset() {
+          clearTimeout(timer);
+          board = Array(9).fill("");
+          finished = false;
+          busy = false;
+          turn.textContent = guess ? "TE JÖSSZ · X" : "ELŐBB TIPPELJ";
+          say(
+            !guess
+              ? "Szia! Előbb tippelj: fiú vagy lány? Aztán meglátjuk, ki a bajnok! 😏"
+              : losses >= 5
+                ? "Már megint itt vagy? Imádom a makacsságodat. Na, kezdj! 😏"
+                : "Szia! Győzz le, és tiéd a titok. Már ha sikerül. 😏",
+          );
+          draw();
+        }
+        document.querySelectorAll(".guess button").forEach((button) =>
+          button.addEventListener("click", () => {
+            const first = !guess;
+            guess = button.dataset.guess;
+            try {
+              localStorage.setItem(guessKey, guess);
+            } catch (_) {}
+            updateGuess();
+            if (first) reset();
+          }),
+        );
+        restartButton.addEventListener("click", reset);
+        const resetBotButton = document.getElementById("reset-bot");
+        resetBotButton.addEventListener("mouseenter", () => {
+          document.body.classList.add("robot-worried");
+        });
+        resetBotButton.addEventListener("mouseleave", () => {
+          document.body.classList.remove("robot-worried");
+        });
+        resetBotButton.addEventListener("click", () => {
+          try {
+            [key, drawKey, guessKey].forEach((k) => localStorage.removeItem(k));
+          } catch (_) {}
+          losses = 0;
+          draws = 0;
+          guess = "";
+          aiMoves = 0;
+          updateScores();
+          updateGuess();
+          reset();
+        });
+        updateScores();
+        updateGuess();
+        reset();
+      })();
+    </script>
+  </body>
+</html>
